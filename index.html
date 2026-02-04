@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevOps Demo App</title>
+  <style>
+    /* ========= Base ========= */
+    :root{
+      --bg: #0f172a;        /* slate-900 */
+      --panel: #111827;     /* gray-900 */
+      --text: #e5e7eb;      /* gray-200 */
+      --muted:#a1a1aa;      /* zinc-400 */
+      --primary:#22c55e;    /* green-500 */
+      --primary-weak:#1a2e22;
+      --border:#1f2937;     /* gray-800 */
+      --card:#0b1220;       /* deep navy */
+      --accent:#60a5fa;     /* blue-400 */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(96,165,250,.15), transparent 60%),
+        radial-gradient(900px 500px at 110% 0%, rgba(34,197,94,.12), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    /* ========= Header / Hero ========= */
+    .hero{
+      padding:32px 16px 20px;
+      border-bottom:1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)),
+        linear-gradient(90deg, rgba(34,197,94,.08), rgba(96,165,250,.08));
+    }
+    .hero-inner{
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .badge{
+      display:inline-block;
+      font-size:12px;
+      letter-spacing:.4px;
+      padding:6px 10px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+    }
+    h1{
+      margin:10px 0 6px;
+      font-size: clamp(22px, 3.8vw, 34px);
+      font-weight: 700;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size: 15px;
+    }
+
+    /* ========= Main Container ========= */
+    .wrap{
+      max-width: 980px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:20px;
+    }
+
+    /* ========= Two Column List ========= */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .block{
+      background: rgba(255,255,255,.02);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:14px 16px;
+    }
+    .block h2{
+      margin:0 0 10px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    ul{
+      margin:0;
+      padding-left:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    li{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 10px;
+      border:1px dashed rgba(255,255,255,.08);
+      border-radius:10px;
+      background: rgba(255,255,255,.02);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(34,197,94,.15);
+      flex:0 0 auto;
+    }
+    .li-title{color:var(--text)}
+    .li-note{color:var(--muted); font-size:13px}
+
+    /* ========= Server Info ========= */
+    .server{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 640px){
+      .server{grid-template-columns:1fr;}
+    }
+    .kv{
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:16px;
+    }
+    .k{
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      margin:0 0 6px;
+    }
+    .v{
+      margin:0;
+      font-weight:600;
+      color:var(--text);
+    }
+
+    /* ========= Footer ========= */
+    footer{
+      max-width:980px;
+      margin:26px auto 36px;
+      padding: 0 16px;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap: wrap;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      padding:8px 12px; border-radius:10px;
+      background: rgba(34,197,94,.08);
+      border: 1px solid rgba(34,197,94,.18);
+      color:#a7f3d0;
+    }
+    .hint{font-size:13px}
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">Automated • CI/CD</span>
+      <h1>Deployment Completed Successfully</h1>
+      <p class="subtitle">Jenkins + Terraform + Ansible on AWS EC2</p>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="wrap">
+    <section class="card">
+      <div class="grid">
+        <div class="block">
+          <h2>Technologies Used</h2>
+          <ul>
+            <li><span class="dot"></span><span class="li-title">Jenkins</span> <span class="li-note">CI/CD Automation</span></li>
+            <li><span class="dot"></span><span class="li-title">Terraform</span> <span class="li-note">Infrastructure as Code</span></li>
+            <li><span class="dot"></span><span class="li-title">Ansible</span> <span class="li-note">Configuration Management</span></li>
+            <li><span class="dot"></span><span class="li-title">AWS EC2</span> <span class="li-note">Cloud Hosting</span></li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>About This Release</h2>
+          <ul>
+            <li><span class="dot"></span><span class="li-title">Zero-touch deploy</span> <span class="li-note">Fully automated pipeline</span></li>
+            <li><span class="dot"></span><span class="li-title">IaC managed</span> <span class="li-note">Repeatable & consistent</span></li>
+            <li><span class="dot"></span><span class="li-title">Idempotent config</span> <span class="li-note">Safe re-runs</span></li>
+            <li><span class="dot"></span><span class="li-title">Observability ready</span> <span class="li-note">Easy to monitor</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="server">
+        <div class="kv">
+          <p class="k">Server Type</p>
+          <p class="v" id="server-type">Detecting…</p>
+        </div>
+        <div class="kv">
+          <p class="k">Deployed At</p>
+          <p class="v" id="deployed-at">—</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="brand">🚀 Powered by DevOps Pipeline</div>
+    <div class="hint">Tip: Trigger a new build to see this timestamp update automatically.</div>
+  </footer>
+
+  <script>
+    // Minimal JS to show a nice timestamp and a naive server hint
+    (function () {
+      const timeEl = document.getElementById('deployed-at');
+      const serverEl = document.getElementById('server-type');
+
+      // Format time with locale
+      const now = new Date();
+      timeEl.textContent = new Intl.DateTimeFormat(undefined, {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      }).format(now);
+
+      // Very basic server hint based on user agent (can be replaced by backend)
+      const ua = navigator.userAgent.toLowerCase();
+      let server = 'Web Server';
+      if (ua.includes('nginx')) server = 'Nginx (detected by UA)';
+      else if (ua.includes('apache')) server = 'Apache (detected by UA)';
+      else if (ua.includes('edge') || ua.includes('chrome') || ua.includes('safari')) server = 'Likely behind a Load Balancer / CDN';
+      serverEl.textContent = server;
+    })();
+  </script>
+</body>
+</html>
